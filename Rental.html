@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental Booking Sheet</title>
+    <link rel="stylesheet" href="Rental.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="head">
+            <img src="https://odishadrive.com/wp-content/uploads/2025/02/New-Project-2025-02-20T235433.114.webp"
+                alt="Odisha Drive Logo" class="drive_img">
+            <h1>Odisha Drive Car Rental Booking Info</h1>
+            <img src="https://odishadrive.com/wp-content/uploads/2025/02/New-Project-2025-02-20T235433.114.webp"
+                alt="Odisha Drive Logo" class="drive_img">
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h3>Total Bookings</h3>
+                <p id="totalBookings">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Total Revenue</h3>
+                <p id="totalRevenue">₹0</p>
+            </div>
+            <div class="summary-card">
+                <h3>06-Hour Bookings</h3>
+                <p id="sixHourBookings">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>12-Hour Bookings</h3>
+                <p id="twelveHourBookings">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>24-Hour Bookings</h3>
+                <p id="twentyFourHourBookings">0</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">Add New Booking</h2>
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehicleName">Vehicle Name *</label>
+                        <select id="vehicleName" required>
+                            <option value="">Select Vehicle</option>
+                            <option value="Suzuki Swift">Suzuki Swift</option>
+                            <option value="Suzuki Dzire">Suzuki Dzire</option>
+                            <option value="Suzuki Celerio">Suzuki Celerio</option>
+                            <option value="Suzuki Ignis">Suzuki Ignis</option>
+                            <option value="Suzuki Baleno">Suzuki Baleno</option>
+                            <option value="Suzuki Baleno (AMT)">Suzuki Baleno (AMT)</option>
+                            <option value="Suzuki Fronx">Suzuki Fronx</option>
+                            <option value="Suzuki Ertiga">Suzuki Ertiga</option>
+                            <option value="Mahindra Thar 4x4">Mahindra Thar 4x4</option>
+                            <option value="Mahindra Thar RWD">Mahindra Thar RWD</option>
+                            <option value="Mahindra Scorpio S11">Mahindra Scorpio S11</option>
+                            <option value="Mahindra Scorpio N">Mahindra Scorpio N</option>
+                            <option value="Mahindra XUV 500">Mahindra XUV 500</option>
+                            <option value="Mahindra XUV 700">Mahindra XUV 700</option>
+                            <option value="Hyundai Grand i10 Nios">Hyundai Grand i10 Nios</option>
+                            <option value="Hyundai i20 Asta">Hyundai i20 Asta</option>
+                            <option value="Hyundai Verna">Hyundai Verna</option>
+                            <option value="Hyundai Creta">Hyundai Creta</option>
+                            <option value="Renault Kwid">Renault Kwid</option>
+                            <option value="Renault Triber">Renault Triber</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicleNumber">Vehicle Number *</label>
+                        <input type="text" id="vehicleNumber" required placeholder="e.g., OD02AB1234">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerName">Customer Name *</label>
+                        <input type="text" id="customerName" required placeholder="Enter customer name">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number *</label>
+                        <input type="tel" id="contactNumber" required placeholder="Enter 10-digit number"
+                            pattern="[0-9]{10}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingDate">Booking Date *</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingTime">Booking Time *</label>
+                        <input type="time" id="bookingTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hoursBooked">Hours Booked *</label>
+                        <select id="hoursBooked" required>
+                            <option value="">Select Hours</option>
+                            <option value="6">06 Hours</option>
+                            <option value="12">12 Hours</option>
+                            <option value="24">24 Hours</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="totalPrice">Rent Fare (₹) *</label>
+                        <input type="number" id="totalPrice" required placeholder="Enter amount" min="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="handovered by">Handovered By *</label>
+                        <input type="text" id="handovered by" required placeholder="Odisha Drive Employee Or Admin Name">
+                    </div>
+                    <button type="submit" class="btn">Add Booking</button>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table id="bookingTable">
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Vehicle Name</th>
+                        <th>Vehicle Number</th>
+                        <th>Customer Name</th>
+                        <th>Contact Number</th>
+                        <th>Booking Date</th>
+                        <th>Booking Time</th>
+                        <th>Hours Booked</th>
+                        <th>Rent Fare</th>
+                        <th>Handovered By</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingTableBody">
+                    <!-- Bookings will be added here dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="export-section">
+            <button class="btn" onclick="exportToCSV()">📊 Export to CSV</button>
+            <button class="btn" onclick="printTable()" style="background: #17a2b8;">🖨️ Print Table</button>
+            <button class="btn" onclick="clearAllBookings()" style="background: #dc3545;">🗑️ Clear All Data</button>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
